@@ -1,18 +1,1 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">weekend</string>
-    <string name="based_on_transport_hotel_food_more"><![CDATA[Based on transport, hotel, food & more]]></string>
-    <string-array name="transport_modes" tools:ignore="DuplicateDefinition">
-        <item>Train</item>
-        <item>Bus</item>
-        <item>Flight</item>
-        <item>Own Vehicle</item>
-    </string-array>
-
-    <string-array name="hotel_types">
-        <item>Standard</item>
-        <item>Deluxe</item>
-        <item>Premium</item>
-    </string-array>
-
-
-</resources>
+<resources></resources>

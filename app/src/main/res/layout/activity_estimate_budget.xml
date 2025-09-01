@@ -1,196 +1,200 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white"
-    android:padding="16dp">
+    android:background="#F5F5F5"
+    tools:context=".EstimateBudgetActivity">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_budget"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="Estimate Your Trip Budget" />
 
-        <TextView
-            android:text="Estimate Your Trip Budget"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="4dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <TextView
-            android:text="@string/based_on_transport_hotel_food_more"
-            android:textColor="#777"
-            android:textSize="14sp"
-            android:layout_marginBottom="16dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <!-- People Counter -->
-        <TextView
-            android:text="How many people are joining?"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar_budget"
+        android:layout_above="@+id/bottom_button_layout"
+        android:scrollbars="none">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <Button
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:text="−" />
+            <!-- People and Days Counter -->
+            <include layout="@layout/item_counter"
+                android:id="@+id/counter_people" />
+            <include layout="@layout/item_counter"
+                android:id="@+id/counter_days" />
 
-            <TextView
-                android:id="@+id/tvPeopleCount"
-                android:layout_width="60dp"
+            <!-- THIS IS THE NEWLY ADDED DATE RANGE SECTION -->
+            <include layout="@layout/item_date_range" />
+
+            <!-- Transport Cost Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="2"
-                android:textSize="18sp" />
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transport Cost" android:drawableStart="@drawable/ic_transport" android:drawablePadding="8dp" android:gravity="center_vertical"/>
+                    <Spinner android:id="@+id/spinner_transport" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp"/>
+                    <TextView android:id="@+id/tv_transport_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0 per person" android:textSize="18sp" android:textStyle="bold" android:textColor="@android:color/black"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
-            <Button
-                android:id="@+id/btnPlus"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:text="+" />
+            <!-- Restaurant Cost Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nearby Restaurant Cost" android:drawableStart="@drawable/ic_restaurant" android:drawablePadding="8dp" android:gravity="center_vertical"/>
+                    <Spinner android:id="@+id/spinner_restaurant_type" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp"/>
+                    <RadioGroup android:id="@+id/rg_food_pref" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+                        <RadioButton android:id="@+id/rb_veg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Veg" android:checked="true"/>
+                        <RadioButton android:id="@+id/rb_nonveg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Non-Veg"/>
+                        <RadioButton android:id="@+id/rb_combo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Combo"/>
+                    </RadioGroup>
+                    <TextView android:id="@+id/tv_food_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0 per person" android:textSize="18sp" android:textStyle="bold" android:textColor="@android:color/black"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Hotel/Stay Cost Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hotel/Stay Cost" android:drawableStart="@drawable/ic_hotel" android:drawablePadding="8dp" android:gravity="center_vertical"/>
+                    <Spinner android:id="@+id/spinner_hotel_type" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp"/>
+                    <TextView android:id="@+id/tv_hotel_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0 per night" android:textSize="18sp" android:textStyle="bold" android:textColor="@android:color/black"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Medical Expenses Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Medical / Extra Expenses" android:layout_centerVertical="true" android:drawableStart="@drawable/ic_medical" android:drawablePadding="8dp" android:gravity="center_vertical"/>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switch_medical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"/>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Other Expenses Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginTop="16dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Other Custom Expenses" android:drawableStart="@drawable/ic_other" android:drawablePadding="8dp" android:gravity="center_vertical"/>
+                    <EditText
+                        android:id="@+id/et_other_expenses"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="Enter amount (optional)"
+                        android:inputType="numberDecimal"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Layout with Total and Buttons -->
+    <LinearLayout
+        android:id="@+id/bottom_button_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:elevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:background="#E0F2F1">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total Estimated Budget"/>
+            <TextView
+                android:id="@+id/tv_total_budget"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="₹0"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/black"/>
         </LinearLayout>
 
-        <!-- Transport Mode -->
-        <TextView
-            android:text="Transport Mode"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <Spinner
-            android:id="@+id/spinnerTransport"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <!-- Transport Cost -->
-        <EditText
-            android:id="@+id/etTransportCost"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Enter transport cost per person"
-            android:inputType="number" />
-
-        <!-- Food Type -->
-        <TextView
-            android:text="Nearby Restaurant Cost"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <RadioGroup
-            android:id="@+id/rgFoodType"
             android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <RadioButton
-                android:id="@+id/rbVeg"
-                android:text="Veg"/>
-            <RadioButton
-                android:id="@+id/rbNonVeg"
-                android:text="Non-Veg"/>
-            <RadioButton
-                android:id="@+id/rbCombo"
-                android:text="Combo"/>
-        </RadioGroup>
-
-        <EditText
-            android:id="@+id/etFoodCost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter food cost for 2 days"
-            android:inputType="number" />
-
-        <!-- Hotel -->
-        <TextView
-            android:text="Hotel/Stay Cost"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <Spinner
-            android:id="@+id/spinnerHotel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-        <EditText
-            android:id="@+id/etHotelCost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter cost per night"
-            android:inputType="number" />
-
-        <!-- Medical Expenses -->
-        <TextView
-            android:text="Medical / Extra Expenses"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <Switch
-            android:id="@+id/switchMedical"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Include in budget?" />
-
-        <EditText
-            android:id="@+id/etMedicalCost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter estimated amount"
-            android:inputType="number"
-            android:enabled="false" />
-
-        <!-- Custom Expenses -->
-        <TextView
-            android:text="Other Custom Expenses"
-            android:textStyle="bold"
-            android:layout_marginTop="24dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <EditText
-            android:id="@+id/etOtherCustomCost"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Enter amount (optional)"
-            android:inputType="number" />
-
-        <!-- Budget -->
-        <TextView
-            android:id="@+id/tvTotalBudget"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Total Estimated Budget: ₹14,000"
-            android:textStyle="bold"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:gravity="center"
-            android:background="#009688"
-            android:padding="16dp"
-            android:layout_marginTop="24dp" />
-
-        <!-- Button -->
-        <Button
-            android:id="@+id/btnCalculate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Calculate with Own Transport"
-            android:backgroundTint="#FF5722"
-            android:textColor="#FFFFFF"
-            android:layout_marginTop="16dp" />
+            android:padding="8dp">
+            <Button
+                android:id="@+id/btn_calculate_own_transport"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Calculate with Own Transport"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="#00B5B0"/>
+            <Button
+                android:id="@+id/btn_add_to_trip"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Add to Trip"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="#FF6B6B"/>
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+</RelativeLayout>

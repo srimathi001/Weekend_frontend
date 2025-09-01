@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context=".AeditActivity">
+
+
+<com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar_edit"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:title="Edit Place"
+            app:titleCentered="true"
+            app:navigationIcon="@drawable/ic_back"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:id="@+id/scroll_view_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- All form sections (Basic Info, Visit Details, Gallery, etc.) remain here -->
+            <TextView style="@style/EditSectionHeader" android:text="Basic Information" />
+            <View style="@style/EditSectionDivider" />
+            <EditText android:id="@+id/etPlaceName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Place Name" />
+            <EditText android:id="@+id/etPlaceLocation" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Location" />
+
+            <TextView style="@style/EditSectionHeader" android:text="Visit Details" />
+            <View style="@style/EditSectionDivider" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Suitable Months" android:textStyle="bold" />
+            <GridLayout android:id="@+id/months_grid" android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="4" android:layout_marginTop="8dp"/>
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/switch_monsoon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Is it a Monsoon Destination?"/>
+
+            <TextView style="@style/EditSectionHeader" android:text="Place Gallery" />
+            <View style="@style/EditSectionDivider" />
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none">
+                <LinearLayout
+                    android:id="@+id/image_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:id="@+id/btn_add_image"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:src="@drawable/ic_add_photo"
+                        android:background="?attr/selectableItemBackground"
+                        android:scaleType="center"/>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp">
+                <TextView style="@style/EditSectionHeader" android:text="Best Spots to Visit" android:layout_centerVertical="true"/>
+                <ImageButton
+                    android:id="@+id/btn_add_spot"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_add_circle"
+                    android:layout_alignParentEnd="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"/>
+            </RelativeLayout>
+            <View style="@style/EditSectionDivider" />
+            <LinearLayout
+                android:id="@+id/spots_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+
+            <TextView style="@style/EditSectionHeader" android:text="Cost Details" />
+            <View style="@style/EditSectionDivider" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Own Transport" android:textStyle="bold"/>
+            <EditText android:id="@+id/etLatitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Destination Latitude" android:inputType="numberDecimal|numberSigned" />
+            <EditText android:id="@+id/etLongitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Destination Longitude" android:inputType="numberDecimal|numberSigned" />
+            <EditText android:id="@+id/etTollCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Estimated Toll Cost (One-Way)" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/etParkingCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Estimated Parking Cost (Per Day)" android:inputType="numberDecimal" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Public Transport (Per Person)" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <EditText android:id="@+id/etTrainCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Train Cost (₹)" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/etBusCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Bus Cost (₹)" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/etFlightCost" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Flight Cost (₹)" android:inputType="numberDecimal" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Accommodation (Per Day)" android:textStyle="bold" android:layout_marginTop="16dp"/>
+            <EditText android:id="@+id/etHotelCostStandard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Standard Hotel Cost (₹)" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/etHotelCostHigh" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="High-End Hotel Cost (₹)" android:inputType="numberDecimal" />
+            <EditText android:id="@+id/etHotelCostLow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="Low-Budget Hotel Cost (₹)" android:inputType="numberDecimal" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Food (Per Person, Per Day)"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Standard Restaurant"
+                android:layout_marginTop="8dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText android:id="@+id/etFoodStdVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Veg (₹)" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodStdNonVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Non-Veg (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodStdCombo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Combo (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="High-End Restaurant"
+                android:layout_marginTop="8dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText android:id="@+id/etFoodHighVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Veg (₹)" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodHighNonVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Non-Veg (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodHighCombo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Combo (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Low-Budget Restaurant"
+                android:layout_marginTop="8dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <EditText android:id="@+id/etFoodLowVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Veg (₹)" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodLowNonVeg" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Non-Veg (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+                <EditText android:id="@+id/etFoodLowCombo" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:hint="Combo (₹)" android:layout_marginStart="8dp" android:inputType="numberDecimal"/>
+            </LinearLayout>
+
+            <!-- UPDATED: Action Buttons -->
+            <Button
+                android:id="@+id/btn_save_changes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="#00B5B0"
+                android:textColor="@android:color/white"
+                android:text="Save Changes" />
+
+            <Button
+                android:id="@+id/btn_reset_form"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="16dp"
+                android:backgroundTint="#FF6B6B"
+                android:textColor="@android:color/white"
+                android:text="Reset Form" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Loading Animation Overlay -->
+    <FrameLayout
+        android:id="@+id/loading_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#80000000"
+        android:visibility="gone">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+            <ImageView
+                android:id="@+id/loadingIcon"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:contentDescription="Loading"
+                android:src="@drawable/ic_hourglass" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Saving changes..."
+                android:textColor="@android:color/white"
+                android:textSize="18sp" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

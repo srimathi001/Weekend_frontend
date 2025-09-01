@@ -16,9 +16,9 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = uri("https://jitpack.io") } // CRITICAL FIX: Added JitPack repository
     }
 }
 
 rootProject.name = "weekend"
 include(":app")
- 

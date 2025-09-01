@@ -6,8 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Main content -->
     <ScrollView
+        android:id="@+id/main_content_scroll_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="16dp"
@@ -19,7 +19,33 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/greetingText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Hi, User"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#000000" />
+
+                <ImageView
+                    android:id="@+id/settingsIcon"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/setting"
+                    android:contentDescription="Settings"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -28,7 +54,6 @@
                 android:textStyle="bold"
                 android:textColor="#000000" />
 
-            <!-- Image Banner -->
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
@@ -36,7 +61,6 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/coorg" />
 
-            <!-- Recommended Place -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -69,8 +93,9 @@
                 android:textColor="#444444"
                 android:layout_marginTop="4dp" />
 
-            <!-- Explore Button -->
+
             <Button
+                android:id="@+id/exploreNowButton"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:text="Explore Now"
@@ -78,7 +103,6 @@
                 android:layout_marginTop="12dp"
                 android:background="@drawable/rounded_orange_button" />
 
-            <!-- Quick Access -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -95,15 +119,17 @@
                 android:weightSum="3"
                 android:layout_marginTop="8dp">
 
-                <!-- Take Photo -->
                 <LinearLayout
+                    android:id="@+id/takePhotoLayout"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/rounded_card"
                     android:gravity="center"
-                    android:padding="16dp">
+                    android:padding="16dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <ImageView
                         android:layout_width="40dp"
@@ -118,8 +144,8 @@
                         android:layout_marginTop="8dp" />
                 </LinearLayout>
 
-                <!-- My Gallery -->
                 <LinearLayout
+                    android:id="@+id/myGalleryLayout"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
@@ -127,7 +153,9 @@
                     android:background="@drawable/rounded_card"
                     android:gravity="center"
                     android:padding="16dp"
-                    android:layout_marginStart="8dp">
+                    android:layout_marginStart="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <ImageView
                         android:layout_width="40dp"
@@ -142,8 +170,8 @@
                         android:layout_marginTop="8dp" />
                 </LinearLayout>
 
-                <!-- Favorites -->
                 <LinearLayout
+                    android:id="@+id/favoritesLayout"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="wrap_content"
@@ -167,7 +195,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Popular This Month -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -177,7 +204,6 @@
                 android:textColor="#000000"
                 android:layout_marginTop="20dp" />
 
-            <!-- Horizontal ScrollView -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -188,12 +214,14 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <!-- Bali Card -->
                     <LinearLayout
+                        android:id="@+id/baliCard"
                         android:layout_width="160dp"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:layout_marginEnd="12dp">
+                        android:layout_marginEnd="12dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -223,11 +251,13 @@
                             android:layout_marginTop="2dp" />
                     </LinearLayout>
 
-                    <!-- Venice Card -->
                     <LinearLayout
+                        android:id="@+id/veniceCard"
                         android:layout_width="160dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <ImageView
                             android:layout_width="match_parent"
@@ -261,15 +291,41 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        app:menu="@menu/bottom_nav_menu"
         android:background="#FFFFFF"
+        app:labelVisibilityMode="labeled"
         app:itemIconTint="@color/nav_selector"
-        app:itemTextColor="@color/nav_selector"
-        app:menu="@menu/bottom_nav_menu" />
+        app:itemTextColor="@color/nav_selector"/>
+
+    <LinearLayout
+        android:id="@+id/loadingLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#80000000">
+
+        <ImageView
+            android:id="@+id/loading_spinner"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_loading"
+            android:contentDescription="Loading Spinner" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Loading..."
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    tools:context=".AviewtripsActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar_view_trip"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_back"
+            app:title="Trip Details"
+            app:titleCentered="true"/>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:id="@+id/tv_trip_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Paris Weekend"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/black"/>
+                    <TextView
+                        android:id="@+id/tv_user_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="by Alex M"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_passengers" android:text="Passengers: 3"/>
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_days" android:text="Days: 3"/>
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_transport_type" android:text="Transport: Train"/>
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_hotel_type" android:text="Hotel: Standard"/>
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_food_type" android:text="Food: Standard (Veg)"/>
+                    <TextView style="@style/DetailRow" android:id="@+id/tv_medical" android:text="Medical Expenses: No"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cost Summary"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/black"/>
+
+                    <RelativeLayout style="@style/CostRow">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transport Cost" android:layout_alignParentStart="true"/>
+                        <TextView android:id="@+id/tv_transport_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$300" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                    <RelativeLayout style="@style/CostRow">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Hotel Cost" android:layout_alignParentStart="true"/>
+                        <TextView android:id="@+id/tv_hotel_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$300" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                    <RelativeLayout style="@style/CostRow">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Food Cost" android:layout_alignParentStart="true"/>
+                        <TextView android:id="@+id/tv_food_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$250" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginVertical="8dp"/>
+
+                    <RelativeLayout style="@style/CostRow">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Estimated" android:textStyle="bold" android:textColor="@android:color/black" android:layout_alignParentStart="true"/>
+                        <TextView android:id="@+id/tv_total_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$850" android:textStyle="bold" android:textColor="@android:color/black" android:layout_alignParentEnd="true"/>
+                    </RelativeLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

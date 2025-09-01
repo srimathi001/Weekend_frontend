@@ -1,27 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Primary Theme Colors -->
-    <color name="colorPrimary">#FF5722</color>           <!-- Deep Orange -->
-    <color name="colorPrimaryDark">#E64A19</color>       <!-- Darker Orange -->
-    <color name="colorAccent">#FF9800</color>            <!-- Accent Orange -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#00C3A5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="red_500">#F44336</color>
 
-    <!-- Standard Colors -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="gray">#808080</color>
     <color name="light_gray">#D3D3D3</color>
+    <color name="dark_gray">#757575</color>
 
-    <!-- Theme Blues -->
-    <color name="blue">#2196F3</color>                   <!-- Light Blue -->
-    <color name="dark_blue">#1976D2</color>              <!-- Darker Blue -->
+    <color name="colorPrimary">#FF5722</color>
+    <color name="colorPrimaryDark">#E64A19</color>
+    <color name="colorAccent">#FF9800</color>
 
-    <!-- App UI Custom Colors -->
-    <color name="background_card">#F9F9F9</color>        <!-- Card Background -->
-    <color name="text_dark">#222222</color>              <!-- Dark Text -->
-    <color name="text_light">#777777</color>             <!-- Light Text -->
+    <color name="background_card">#F9F9F9</color>
+    <color name="text_dark">#222222</color>
+    <color name="text_light">#777777</color>
+    <color name="text_secondary">#6c757d</color>
 
-    <!-- Additional (Optional) -->
-    <color name="button_teal">#00BCD4</color>            <!-- Used for buttons like "View Details" -->
-    <color name="danger_red">#F44336</color>             <!-- For errors or delete actions -->
-    <color name="success_green">#4CAF50</color>          <!-- For success indicators -->
+    <color name="light_teal">#E0F8F5</color>
+
+    <color name="button_teal">#00BCD4</color>
+    <color name="danger_red">#F44336</color>
+    <color name="success_green">#4CAF50</color>
+    <color name="button_red">#EF5350</color>
+    <color name="nav_selector1.xml">#00C3A5</color>
+    <color name="bottom_nav_color">#00C3A5</color>
+
+    <color name="total_budget_green">#1DE9B6</color>
+
+    <color name="icon_tint">#00BCD4</color>
+    <color name="background_grey">#F1F3F4</color>
+    <color name="switch_thumb_color">#1DE9B6</color>
+    <color name="rating_star_color">#FFC107</color>
+
+    <color name="tip_icon_tint">#40C4FF</color>
+    <color name="tip_category_text">#00B0FF</color>
+    <color name="tip_hashtag_text">#FF4081</color>
+    <color name="tip_background">#F5F8FA</color>
+    <color name="tip_card_stroke">#E0E0E0</color>
+    <color name="travel_transport_color">#00C2FF</color>
+    <color name="travel_food_color">#FF9800</color>
+    <color name="travel_misc_color">#FF4C4C</color>
+
+        <color name="admin_nav_selected">#0D47A1</color>
+        <color name="admin_nav_unselected">#757575</color>
+        <color name="nav_border_color">#E0E0E0</color>
+    <color name="green">#00B5B0</color>
+    <color name="red">#FF6B5E</color>
+
 </resources>
