@@ -1,9 +1,11 @@
 package com.example.weekend;
 
+import android.Manifest;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.MenuItem;
+import android.os.Looper;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -11,25 +13,32 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Toast;
-import androidx.annotation.NonNull;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import android.Manifest;
-import android.content.pm.PackageManager;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private static final int CAMERA_AND_AUDIO_PERMISSION_REQUEST_CODE = 100;
-    private final String[] REQUIRED_PERMISSIONS = {Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO};
+    // Launcher to get the final media URI from our custom CameraActivity
+    private final ActivityResultLauncher<Intent> cameraLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                    String uriString = result.getData().getStringExtra("media_uri");
+                    if (uriString != null) {
+                        Uri mediaUri = Uri.parse(uriString);
+                        showSaveDialog(mediaUri);
+                    }
+                }
+            }
+    );
 
-    BottomNavigationView bottomNavigationView;
-    ImageView settingsIcon;
+    private BottomNavigationView bottomNavigationView;
+    private ImageView settingsIcon;
     private LinearLayout loadingLayout;
     private ImageView loadingSpinner;
     private ScrollView mainContentScrollView;
@@ -40,12 +49,25 @@ public class HomeActivity extends AppCompatActivity {
     private LinearLayout baliCard;
     private LinearLayout veniceCard;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
-        // --- 1. Find Views ---
+        findViews();
+        bottomNavigationView.setSelectedItemId(R.id.nav_home);
+
+        ViewCompat.setOnApplyWindowInsetsListener(mainContentScrollView, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
+
+        setupClickListeners();
+    }
+
+    private void findViews() {
         bottomNavigationView = findViewById(R.id.bottom_navigation);
         settingsIcon = findViewById(R.id.settingsIcon);
         loadingLayout = findViewById(R.id.loadingLayout);
@@ -57,25 +79,17 @@ public class HomeActivity extends AppCompatActivity {
         exploreNowButton = findViewById(R.id.exploreNowButton);
         baliCard = findViewById(R.id.baliCard);
         veniceCard = findViewById(R.id.veniceCard);
+    }
 
-        bottomNavigationView.setSelectedItemId(R.id.nav_home);
-
-        // --- 2. Apply Insets ---
-        ViewCompat.setOnApplyWindowInsetsListener(mainContentScrollView, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
-        // --- 3. Set Click Listeners ---
+    private void setupClickListeners() {
         settingsIcon.setOnClickListener(v -> launchActivityWithLoading(UsettingsActivity.class));
+
+        // This now launches our custom CameraActivity
         takePhotoLayout.setOnClickListener(v -> {
-            if (allPermissionsGranted()) {
-                launchActivityWithLoading(CameraActivity.class);
-            } else {
-                ActivityCompat.requestPermissions(this, REQUIRED_PERMISSIONS, CAMERA_AND_AUDIO_PERMISSION_REQUEST_CODE);
-            }
+            Intent intent = new Intent(HomeActivity.this, CameraActivity.class);
+            cameraLauncher.launch(intent);
         });
+
         myGalleryLayout.setOnClickListener(v -> launchActivityWithLoading(MyMemoriesActivity.class));
         favoritesLayout.setOnClickListener(v -> launchActivityWithLoading(FavoritesActivity.class));
         if (exploreNowButton != null) {
@@ -88,37 +102,29 @@ public class HomeActivity extends AppCompatActivity {
             veniceCard.setOnClickListener(v -> launchActivityWithLoading(DestinationDetailActivity.class));
         }
 
-        // --- 4. Bottom Navigation Listener ---
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_home) {
-                return true; // Already on the home screen
-            }
-
-            // Determine which activity to launch
+            if (id == R.id.nav_home) { return true; }
             Class<?> destinationActivity = null;
-            if (id == R.id.nav_explore) {
-                destinationActivity = ExploreActivity.class;
-            } else if (id == R.id.nav_trip) {
-                destinationActivity = TripActivity.class;
-            } else if (id == R.id.nav_name) {
-                destinationActivity = ProfileActivity.class; // This handles the profile button
-            }
-
-            if (destinationActivity != null) {
-                launchActivityWithLoading(destinationActivity);
-            }
+            if (id == R.id.nav_explore) destinationActivity = ExploreActivity.class;
+            else if (id == R.id.nav_trip) destinationActivity = TripActivity.class;
+            else if (id == R.id.nav_name) destinationActivity = ProfileActivity.class;
+            if (destinationActivity != null) launchActivityWithLoading(destinationActivity);
             return true;
         });
     }
 
-    // --- HELPER METHODS ---
+    // This method shows the dialog to save the media to an in-app folder
+    private void showSaveDialog(Uri mediaUri) {
+        SaveMediaDialogFragment dialog = SaveMediaDialogFragment.newInstance(mediaUri);
+        dialog.show(getSupportFragmentManager(), "SaveMediaDialog");
+    }
+
     private void launchActivityWithLoading(Class<?> activityClass) {
         loadingLayout.setVisibility(View.VISIBLE);
         Animation rotateAnimation = AnimationUtils.loadAnimation(this, R.anim.rotate_loading);
         loadingSpinner.startAnimation(rotateAnimation);
-
-        new Handler().postDelayed(() -> {
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
             loadingSpinner.clearAnimation();
             loadingLayout.setVisibility(View.GONE);
             Intent intent = new Intent(HomeActivity.this, activityClass);
@@ -127,26 +133,5 @@ public class HomeActivity extends AppCompatActivity {
                 overridePendingTransition(0, 0);
             }
         }, 500);
-    }
-
-    private boolean allPermissionsGranted() {
-        for (String permission : REQUIRED_PERMISSIONS) {
-            if (ContextCompat.checkSelfPermission(this, permission) != PackageManager.PERMISSION_GRANTED) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == CAMERA_AND_AUDIO_PERMISSION_REQUEST_CODE) {
-            if (allPermissionsGranted()) {
-                launchActivityWithLoading(CameraActivity.class);
-            } else {
-                Toast.makeText(this, "Camera and audio permissions are required.", Toast.LENGTH_SHORT).show();
-            }
-        }
     }
 }

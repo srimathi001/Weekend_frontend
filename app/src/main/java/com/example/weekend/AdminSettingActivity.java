@@ -17,6 +17,7 @@ public class AdminSettingActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Ensure your layout file is named activity_admin_setting.xml
         setContentView(R.layout.activity_admin_setting);
 
         // Initialize all the views
@@ -35,7 +36,6 @@ public class AdminSettingActivity extends AppCompatActivity {
     private void setupClickListeners() {
         backArrow.setOnClickListener(v -> onBackPressed());
 
-        // THIS IS THE NAVIGATION CODE YOU ASKED FOR
         notificationLayout.setOnClickListener(v -> {
             Intent intent = new Intent(AdminSettingActivity.this, AdminNotificationActivity.class);
             startActivity(intent);
@@ -46,25 +46,29 @@ public class AdminSettingActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Other listeners with placeholder actions
         analysisLayout.setOnClickListener(v -> {
-            Toast.makeText(this, "Analysis Clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(AdminSettingActivity.this, AdminAnalysis.class);
+            startActivity(intent);
         });
 
         aboutAppLayout.setOnClickListener(v -> {
-            Toast.makeText(this, "About App Clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(AdminSettingActivity.this, AboutAppActivity.class);
+            startActivity(intent);
         });
 
         contactSupportLayout.setOnClickListener(v -> {
-            Toast.makeText(this, "Contact Support Clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(AdminSettingActivity.this, AdminContactSupport.class);
+            startActivity(intent);
         });
 
         termsLayout.setOnClickListener(v -> {
-            Toast.makeText(this, "Terms & Policy Clicked", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(AdminSettingActivity.this, TermsPolicyActivity.class);
+            startActivity(intent);
         });
 
         logoutButton.setOnClickListener(v -> {
             Toast.makeText(this, "Logout Clicked", Toast.LENGTH_SHORT).show();
+            // TODO: Add your logout logic here
         });
     }
 }

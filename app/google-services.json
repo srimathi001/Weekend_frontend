@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "263114945443",
+    "project_id": "my-weekend-app",
+    "storage_bucket": "my-weekend-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:263114945443:android:2cc455d1d5a4c2d8b7e016",
+        "android_client_info": {
+          "package_name": "com.example.weekend"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "263114945443-m7p0b2foh1nel7s8ocplh6n2lh0jef2e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.weekend",
+            "certificate_hash": "6916b60dca1b10bddf9561341db7ec3c5bb1994a"
+          }
+        },
+        {
+          "client_id": "263114945443-qjn2bdf9b1cb7orl1oe4a0h13psn73f9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7TbKertBAjAmoyJuCO3tZ-LxpyO2jf08"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "263114945443-qjn2bdf9b1cb7orl1oe4a0h13psn73f9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

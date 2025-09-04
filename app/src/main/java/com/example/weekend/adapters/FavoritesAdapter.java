@@ -1,4 +1,4 @@
-package com.example.weekend;
+package com.example.weekend.adapters;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -8,12 +8,14 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import com.example.weekend.R;
+import com.example.weekend.models.FavoritePlace;
 import java.util.List;
 
 public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.ViewHolder> {
 
-    private final Context context;
-    private final List<FavoritePlace> favoritePlaces;
+    private Context context;
+    private List<FavoritePlace> favoritePlaces;
 
     public FavoritesAdapter(Context context, List<FavoritePlace> favoritePlaces) {
         this.context = context;
@@ -23,17 +25,17 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.View
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.favorites_item, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_favorite_place, parent, false);
         return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         FavoritePlace place = favoritePlaces.get(position);
-        holder.favoriteImage.setImageResource(place.getImageResId());
-        holder.favoriteTitle.setText(place.getTitle());
-        holder.favoriteDescription.setText(place.getDescription());
-        holder.favoriteDistance.setText(place.getDistance());
+        holder.ivImage.setImageResource(place.getImageResId());
+        holder.tvTitle.setText(place.getTitle());
+        holder.tvDescription.setText(place.getDescription());
+        holder.tvDistance.setText(place.getDistance());
     }
 
     @Override
@@ -42,19 +44,15 @@ public class FavoritesAdapter extends RecyclerView.Adapter<FavoritesAdapter.View
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        ImageView favoriteImage;
-        TextView favoriteTitle;
-        TextView favoriteDescription;
-        TextView favoriteDistance;
-        ImageView favoriteHeart;
+        ImageView ivImage;
+        TextView tvTitle, tvDescription, tvDistance;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
-            favoriteImage = itemView.findViewById(R.id.favoriteImage);
-            favoriteTitle = itemView.findViewById(R.id.favoriteTitle);
-            favoriteDescription = itemView.findViewById(R.id.favoriteDescription);
-            favoriteDistance = itemView.findViewById(R.id.favoriteDistance);
-            favoriteHeart = itemView.findViewById(R.id.favoritesHeart);
+            ivImage = itemView.findViewById(R.id.iv_place_image);
+            tvTitle = itemView.findViewById(R.id.tv_place_title);
+            tvDescription = itemView.findViewById(R.id.tv_place_description);
+            tvDistance = itemView.findViewById(R.id.tv_place_distance);
         }
     }
 }

@@ -1,4 +1,4 @@
-package com.example.weekend;
+package com.example.weekend.models;
 
 public class FavoritePlace {
     private String title;
@@ -13,6 +13,7 @@ public class FavoritePlace {
         this.imageResId = imageResId;
     }
 
+    // Getters
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getDistance() { return distance; }

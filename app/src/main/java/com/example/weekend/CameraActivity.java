@@ -2,27 +2,32 @@ package com.example.weekend;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.AlertDialog;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
+import android.util.Log;
+import android.view.ScaleGestureDetector;
+import android.view.View;
 import android.widget.Button;
-import android.widget.EditText;
-import android.widget.RadioGroup;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
 import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.camera.video.FileOutputOptions;
+import androidx.camera.video.MediaStoreOutputOptions;
 import androidx.camera.video.Quality;
 import androidx.camera.video.QualitySelector;
 import androidx.camera.video.Recorder;
@@ -30,57 +35,220 @@ import androidx.camera.video.Recording;
 import androidx.camera.video.VideoCapture;
 import androidx.camera.video.VideoRecordEvent;
 import androidx.camera.view.PreviewView;
-import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import com.google.common.util.concurrent.ListenableFuture;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class CameraActivity extends AppCompatActivity {
-    private static final int PERMISSIONS_REQUEST_CODE = 10;
-    private final String[] REQUIRED_PERMISSIONS = {Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO};
+    private static final String TAG = "CameraActivity";
+    private static final String FILENAME_FORMAT = "yyyy-MM-dd-HH-mm-ss-SSS";
+    private final String[] REQUIRED_PERMISSIONS = new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO};
+
     private PreviewView viewFinder;
+    private ImageButton captureButton;
+    private ImageButton switchCameraButton;
+    private Button modeButton;
+    private TextView timerText;
+
+    private ExecutorService cameraExecutor;
     private ImageCapture imageCapture;
     private VideoCapture<Recorder> videoCapture;
-    private Recording currentRecording;
-    private RadioGroup captureModeToggle;
-    private Button captureButton;
+    private Recording recording;
+    private Camera camera;
+
     private boolean isPhotoMode = true;
+    private CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+
+    private Handler timerHandler;
+    private long recordTime = 0;
+    private final Runnable timerRunnable = new Runnable() {
+        @SuppressLint("DefaultLocale")
+        @Override
+        public void run() {
+            recordTime++;
+            long minutes = TimeUnit.SECONDS.toMinutes(recordTime);
+            long seconds = recordTime % 60;
+            timerText.setText(String.format("%02d:%02d", minutes, seconds));
+            timerHandler.postDelayed(this, 1000);
+        }
+    };
+
+
+    private final ActivityResultLauncher<Intent> previewLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    setResult(RESULT_OK, result.getData());
+                    finish();
+                }
+            }
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_camera);
+
         viewFinder = findViewById(R.id.viewFinder);
-        captureButton = findViewById(R.id.captureButton);
-        captureModeToggle = findViewById(R.id.captureModeToggle);
+        captureButton = findViewById(R.id.capture_button);
+        switchCameraButton = findViewById(R.id.switch_camera_button);
+        modeButton = findViewById(R.id.mode_button);
+        timerText = findViewById(R.id.timer_text);
 
         if (allPermissionsGranted()) {
             startCamera();
         } else {
-            ActivityCompat.requestPermissions(this, REQUIRED_PERMISSIONS, PERMISSIONS_REQUEST_CODE);
+            requestPermissions(REQUIRED_PERMISSIONS, 10);
         }
 
-        captureModeToggle.setOnCheckedChangeListener((group, checkedId) -> {
-            isPhotoMode = (checkedId == R.id.photoMode);
-            startCamera();
-        });
+        setupListeners();
+        cameraExecutor = Executors.newSingleThreadExecutor();
+    }
 
-        captureButton.setOnClickListener(view -> {
+    @SuppressLint("ClickableViewAccessibility")
+    private void setupListeners() {
+        captureButton.setOnClickListener(v -> {
             if (isPhotoMode) {
                 takePhoto();
             } else {
                 captureVideo();
             }
         });
+
+        switchCameraButton.setOnClickListener(v -> {
+            cameraSelector = (cameraSelector == CameraSelector.DEFAULT_BACK_CAMERA) ?
+                    CameraSelector.DEFAULT_FRONT_CAMERA : CameraSelector.DEFAULT_BACK_CAMERA;
+            startCamera();
+        });
+
+        modeButton.setOnClickListener(v -> {
+            isPhotoMode = !isPhotoMode;
+            // NEW: Update button icon when switching modes
+            if (isPhotoMode) {
+                modeButton.setText("Video");
+                captureButton.setBackgroundResource(R.drawable.ic_shutter);
+            } else {
+                modeButton.setText("Photo");
+                captureButton.setBackgroundResource(R.drawable.ic_record_video);
+            }
+            startCamera();
+        });
+
+        ScaleGestureDetector.SimpleOnScaleGestureListener listener = new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            @Override
+            public boolean onScale(ScaleGestureDetector detector) {
+                if (camera != null) {
+                    float currentZoomRatio = camera.getCameraInfo().getZoomState().getValue().getZoomRatio();
+                    float delta = detector.getScaleFactor();
+                    camera.getCameraControl().setZoomRatio(currentZoomRatio * delta);
+                }
+                return true;
+            }
+        };
+        ScaleGestureDetector scaleGestureDetector = new ScaleGestureDetector(this, listener);
+        viewFinder.setOnTouchListener((v, event) -> {
+            scaleGestureDetector.onTouchEvent(event);
+            return true;
+        });
+    }
+
+
+    private void takePhoto() {
+        if (imageCapture == null) return;
+
+        String name = new SimpleDateFormat(FILENAME_FORMAT, Locale.US).format(System.currentTimeMillis());
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+        contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
+            contentValues.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Weekend-App");
+        }
+
+        ImageCapture.OutputFileOptions outputOptions = new ImageCapture.OutputFileOptions.Builder(
+                getContentResolver(),
+                MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                contentValues
+        ).build();
+
+        imageCapture.takePicture(outputOptions, ContextCompat.getMainExecutor(this), new ImageCapture.OnImageSavedCallback() {
+            @Override
+            public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
+                Intent intent = new Intent(CameraActivity.this, PreviewActivity.class);
+                intent.putExtra("media_uri", outputFileResults.getSavedUri().toString());
+                intent.putExtra("is_photo", true);
+                previewLauncher.launch(intent);
+            }
+
+            @Override
+            public void onError(@NonNull ImageCaptureException exception) {
+                Log.e(TAG, "Photo capture failed: " + exception.getMessage(), exception);
+            }
+        });
+    }
+
+    private void captureVideo() {
+        if (videoCapture == null) return;
+        captureButton.setEnabled(false);
+
+        Recording curRecording = recording;
+        if (curRecording != null) {
+            curRecording.stop();
+            recording = null;
+            return;
+        }
+
+        String name = new SimpleDateFormat(FILENAME_FORMAT, Locale.US).format(System.currentTimeMillis());
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+        contentValues.put(MediaStore.MediaColumns.MIME_TYPE, "video/mp4");
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) {
+            contentValues.put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/Weekend-App");
+        }
+
+        MediaStoreOutputOptions mediaStoreOutputOptions = new MediaStoreOutputOptions.Builder(
+                getContentResolver(),
+                MediaStore.Video.Media.EXTERNAL_CONTENT_URI
+        ).setContentValues(contentValues).build();
+
+        recording = videoCapture.getOutput()
+                .prepareRecording(this, mediaStoreOutputOptions)
+                .withAudioEnabled()
+                .start(ContextCompat.getMainExecutor(this), recordEvent -> {
+                    if (recordEvent instanceof VideoRecordEvent.Start) {
+                        captureButton.setEnabled(true);
+                        // NEW: Change to STOP icon
+                        captureButton.setBackgroundResource(R.drawable.ic_stop_video);
+
+                        timerHandler = new Handler(Looper.getMainLooper());
+                        recordTime = 0;
+                        timerText.setVisibility(View.VISIBLE);
+                        timerHandler.post(timerRunnable);
+
+                    } else if (recordEvent instanceof VideoRecordEvent.Finalize) {
+                        captureButton.setEnabled(true);
+                        // NEW: Change back to RECORD icon
+                        captureButton.setBackgroundResource(R.drawable.ic_record_video);
+
+                        if (timerHandler != null) {
+                            timerHandler.removeCallbacks(timerRunnable);
+                            timerText.setVisibility(View.GONE);
+                        }
+
+                        if (!((VideoRecordEvent.Finalize) recordEvent).hasError()) {
+                            Intent intent = new Intent(CameraActivity.this, PreviewActivity.class);
+                            intent.putExtra("media_uri", ((VideoRecordEvent.Finalize) recordEvent).getOutputResults().getOutputUri().toString());
+                            intent.putExtra("is_photo", false);
+                            previewLauncher.launch(intent);
+                        } else {
+                            recording = null;
+                            Log.e(TAG, "Video capture ends with error: " + ((VideoRecordEvent.Finalize) recordEvent).getError());
+                        }
+                    }
+                });
     }
 
     private void startCamera() {
@@ -91,147 +259,23 @@ public class CameraActivity extends AppCompatActivity {
                 ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
                 Preview preview = new Preview.Builder().build();
                 preview.setSurfaceProvider(viewFinder.getSurfaceProvider());
-                CameraSelector cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
                 cameraProvider.unbindAll();
 
                 if (isPhotoMode) {
                     imageCapture = new ImageCapture.Builder().build();
-                    cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageCapture);
+                    camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageCapture);
                 } else {
                     Recorder recorder = new Recorder.Builder()
-                            .setQualitySelector(QualitySelector.from(Quality.HIGHEST))
+                            .setQualitySelector(QualitySelector.from(Quality.HD))
                             .build();
                     videoCapture = VideoCapture.withOutput(recorder);
-                    cameraProvider.bindToLifecycle(this, cameraSelector, preview, videoCapture);
+                    camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, videoCapture);
                 }
-            } catch (ExecutionException | InterruptedException e) {
-                Toast.makeText(this, "Camera initialization failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+
+            } catch (Exception e) {
+                Log.e(TAG, "Use case binding failed", e);
             }
         }, ContextCompat.getMainExecutor(this));
-    }
-
-    private void takePhoto() {
-        if (imageCapture == null) return;
-
-        String name = new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS", Locale.US).format(System.currentTimeMillis());
-        File photoFile = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), name + ".jpg");
-
-        ImageCapture.OutputFileOptions outputOptions = new ImageCapture.OutputFileOptions.Builder(photoFile).build();
-
-        imageCapture.takePicture(outputOptions, ContextCompat.getMainExecutor(this), new ImageCapture.OnImageSavedCallback() {
-            @Override
-            public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
-                String filePath = photoFile.getAbsolutePath();
-                showFolderSelectionDialog(filePath, true);
-            }
-            @Override
-            public void onError(@NonNull ImageCaptureException exception) {
-                Toast.makeText(CameraActivity.this, "Photo capture failed: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-    @SuppressLint("MissingPermission")
-    private void captureVideo() {
-        if (videoCapture == null) return;
-
-        if (currentRecording != null) {
-            currentRecording.stop();
-            currentRecording = null;
-            captureButton.setText("Capture");
-            captureButton.setBackgroundColor(ContextCompat.getColor(this, com.google.android.material.R.color.design_default_color_primary));
-            return;
-        }
-
-        captureButton.setText("Stop Recording");
-        captureButton.setBackgroundColor(ContextCompat.getColor(this, android.R.color.holo_red_light));
-
-        String name = new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss-SSS", Locale.US).format(System.currentTimeMillis());
-        File videoFile = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), name + ".mp4");
-
-        FileOutputOptions outputOptions = new FileOutputOptions.Builder(videoFile).build();
-
-        currentRecording = videoCapture.getOutput().prepareRecording(this, outputOptions)
-                .withAudioEnabled()
-                .start(ContextCompat.getMainExecutor(this), videoRecordEvent -> {
-                    if (videoRecordEvent instanceof VideoRecordEvent.Finalize) {
-                        VideoRecordEvent.Finalize finalizeEvent = (VideoRecordEvent.Finalize) videoRecordEvent;
-                        if (!finalizeEvent.hasError()) {
-                            String filePath = videoFile.getAbsolutePath();
-                            showFolderSelectionDialog(filePath, false);
-                        } else {
-                            Toast.makeText(CameraActivity.this, "Video capture failed: " + finalizeEvent.getError(), Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                });
-    }
-
-    private void showFolderSelectionDialog(String filePath, boolean isPhoto) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Save to Folder");
-        // Get folders from the unified pictures directory
-        File appDir = getExternalFilesDir(Environment.DIRECTORY_PICTURES);
-        List<String> folderNames = new ArrayList<>();
-        if (appDir != null && appDir.exists()) {
-            File[] files = appDir.listFiles(File::isDirectory);
-            if (files != null) {
-                for (File file : files) folderNames.add(file.getName());
-            }
-        }
-        folderNames.add("Create New Folder");
-        String[] foldersArray = folderNames.toArray(new String[0]);
-        builder.setItems(foldersArray, (dialog, which) -> {
-            if (which == foldersArray.length - 1) showCreateNewFolderDialog(filePath, isPhoto);
-            else moveFileToFolder(filePath, foldersArray[which], isPhoto);
-        });
-        builder.show();
-    }
-
-    private void showCreateNewFolderDialog(String filePath, boolean isPhoto) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Create New Folder");
-        final EditText input = new EditText(this);
-        input.setHint("Enter folder name");
-        builder.setView(input);
-        builder.setPositiveButton("Create", (dialog, which) -> {
-            String newFolderName = input.getText().toString().trim();
-            if (!newFolderName.isEmpty()) moveFileToFolder(filePath, newFolderName, isPhoto);
-            else {
-                Toast.makeText(this, "Folder name cannot be empty.", Toast.LENGTH_SHORT).show();
-                showFolderSelectionDialog(filePath, isPhoto);
-            }
-        });
-        builder.setNegativeButton("Cancel", (dialog, which) -> {
-            dialog.cancel();
-            new File(filePath).delete();
-            Toast.makeText(this, "Capture cancelled.", Toast.LENGTH_SHORT).show();
-            finish();
-        });
-        builder.show();
-    }
-
-    private void moveFileToFolder(String sourceFilePath, String folderName, boolean isPhoto) {
-        File sourceFile = new File(sourceFilePath);
-
-        // Define the destination directory under the unified pictures folder
-        File destinationDir = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), folderName);
-        if (!destinationDir.exists()) destinationDir.mkdirs();
-
-        File destinationFile = new File(destinationDir, sourceFile.getName());
-
-        try {
-            // Use file channels for a more robust file move operation
-            FileChannel inputChannel = new FileInputStream(sourceFile).getChannel();
-            FileChannel outputChannel = new FileOutputStream(destinationFile).getChannel();
-            inputChannel.transferTo(0, inputChannel.size(), outputChannel);
-            inputChannel.close();
-            outputChannel.close();
-            sourceFile.delete(); // Delete the original file
-            Toast.makeText(this, (isPhoto ? "Photo" : "Video") + " saved to " + folderName, Toast.LENGTH_SHORT).show();
-        } catch (IOException e) {
-            Toast.makeText(this, "Failed to save to folder: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-        }
-        finish();
     }
 
     private boolean allPermissionsGranted() {
@@ -246,13 +290,22 @@ public class CameraActivity extends AppCompatActivity {
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == PERMISSIONS_REQUEST_CODE) {
+        if (requestCode == 10) {
             if (allPermissionsGranted()) {
                 startCamera();
             } else {
-                Toast.makeText(this, "Permissions not granted by the user.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Permissions not granted.", Toast.LENGTH_SHORT).show();
                 finish();
             }
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        cameraExecutor.shutdown();
+        if (timerHandler != null) {
+            timerHandler.removeCallbacks(timerRunnable);
         }
     }
 }

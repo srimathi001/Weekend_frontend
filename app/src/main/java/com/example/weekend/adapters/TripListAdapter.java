@@ -1,5 +1,7 @@
 package com.example.weekend.adapters;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,30 +10,30 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.example.weekend.CancelledTripDetailsActivity;
+import com.example.weekend.CompletedTripDetailsActivity;
+import com.example.weekend.FutureTripDetailsActivity;
 import com.example.weekend.R;
 import com.example.weekend.models.Trip;
+
 import java.util.ArrayList;
 
 public class TripListAdapter extends RecyclerView.Adapter<TripListAdapter.TripViewHolder> {
 
-    // --- IMPORTANT: Step 1 - Create an interface ---
-    public interface OnTripInteractionListener {
-        void onViewDetailsClicked(Trip trip, int position);
-    }
-
+    private final Context context;
     private final ArrayList<Trip> tripList;
-    private final OnTripInteractionListener listener; // Listener instance
 
-    // --- IMPORTANT: Step 2 - Update the constructor ---
-    public TripListAdapter(ArrayList<Trip> tripList, OnTripInteractionListener listener) {
+    public TripListAdapter(Context context, ArrayList<Trip> tripList) {
+        this.context = context;
         this.tripList = tripList;
-        this.listener = listener;
     }
 
     @NonNull
     @Override
     public TripViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_trip, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_trip_card, parent, false);
         return new TripViewHolder(view);
     }
 
@@ -40,14 +42,31 @@ public class TripListAdapter extends RecyclerView.Adapter<TripListAdapter.TripVi
         Trip currentTrip = tripList.get(position);
 
         holder.tripTitle.setText(currentTrip.getTitle());
-        holder.tripDate.setText(currentTrip.getDate());
-        holder.tripImage.setImageResource(currentTrip.getImageResourceId());
+        String dateRange = currentTrip.getFromDate() + " - " + currentTrip.getToDate();
+        holder.tripDates.setText(dateRange);
 
-        // --- IMPORTANT: Step 3 - Use the listener ---
-        holder.viewDetailsButton.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onViewDetailsClicked(currentTrip, position);
+        Glide.with(context)
+                .load(currentTrip.getImageUrl())
+                .placeholder(R.drawable.japan)
+                .error(R.drawable.image_error)
+                .into(holder.tripImage);
+
+        holder.viewDetailsButton.setOnClickListener(view -> {
+            Intent intent;
+            switch (currentTrip.getStatus()) {
+                case "COMPLETED":
+                    intent = new Intent(context, CompletedTripDetailsActivity.class);
+                    break;
+                case "CANCELLED":
+                    intent = new Intent(context, CancelledTripDetailsActivity.class);
+                    break;
+                case "FUTURE":
+                default:
+                    intent = new Intent(context, FutureTripDetailsActivity.class);
+                    break;
             }
+            intent.putExtra("TRIP_DATA", currentTrip);
+            context.startActivity(intent);
         });
     }
 
@@ -56,17 +75,16 @@ public class TripListAdapter extends RecyclerView.Adapter<TripListAdapter.TripVi
         return tripList.size();
     }
 
-    static class TripViewHolder extends RecyclerView.ViewHolder {
+    public static class TripViewHolder extends RecyclerView.ViewHolder {
         ImageView tripImage;
-        TextView tripTitle;
-        TextView tripDate;
+        TextView tripTitle, tripDates;
         Button viewDetailsButton;
 
         public TripViewHolder(@NonNull View itemView) {
             super(itemView);
             tripImage = itemView.findViewById(R.id.trip_image);
             tripTitle = itemView.findViewById(R.id.trip_title);
-            tripDate = itemView.findViewById(R.id.trip_date);
+            tripDates = itemView.findViewById(R.id.trip_dates);
             viewDetailsButton = itemView.findViewById(R.id.view_details_button);
         }
     }

@@ -1,84 +1,96 @@
 package com.example.weekend;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.widget.ImageView;
-import android.widget.TextView;
+import android.view.MenuItem;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.weekend.adapters.TripListAdapter;
+import com.example.weekend.models.Trip;
+import com.google.android.material.appbar.MaterialToolbar;
+
 import java.util.ArrayList;
-import java.util.List;
-
-// CRITICAL: You MUST ensure these imports exist in the final file:
-// import com.example.weekend.FavoritePlace;
-// import com.example.weekend.FavoritesAdapter;
-// import com.example.weekend.TripActivity;
-
 
 public class FilteredTripsActivity extends AppCompatActivity {
-    private TextView filteredTitle;
-    private RecyclerView filteredRecyclerView;
-    private ImageView backArrow;
 
-    public static final String TRIP_TYPE_KEY = "trip_type";
+    private RecyclerView recyclerView;
+    private TripListAdapter adapter;
+    private ArrayList<Trip> tripList;
+    private MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_filtered_trips);
 
-        filteredTitle = findViewById(R.id.filteredTitle);
-        filteredRecyclerView = findViewById(R.id.filteredRecyclerView);
-        backArrow = findViewById(R.id.backArrow);
-
-        filteredRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-        // --- Back Button Navigation ---
-        if (backArrow != null) {
-            backArrow.setOnClickListener(v -> {
-                // Navigate back to the main TripActivity page
-                Intent intent = new Intent(FilteredTripsActivity.this, TripActivity.class);
-                startActivity(intent);
-                finish();
-            });
+        // --- 1. Setup Toolbar ---
+        toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        // 1. Get the trip type passed from the previous activity
+        // --- 2. Setup RecyclerView ---
+        recyclerView = findViewById(R.id.filtered_trips_recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        tripList = new ArrayList<>();
+        adapter = new TripListAdapter(this, tripList);
+        recyclerView.setAdapter(adapter);
+
+        // --- 3. Get Trip Type from Intent and Load Data ---
         String tripType = getIntent().getStringExtra(TripActivity.TRIP_TYPE_KEY);
 
-        // 2. Set the title and load data
         if (tripType != null) {
-            // NOTE: Assuming constants TYPE_FINISHED and TYPE_CANCELLED exist in TripActivity
             if (tripType.equals(TripActivity.TYPE_FINISHED)) {
-                filteredTitle.setText("Finished Trips");
+                getSupportActionBar().setTitle("Finished Trips");
                 loadFinishedTripData();
             } else if (tripType.equals(TripActivity.TYPE_CANCELLED)) {
-                filteredTitle.setText("Cancelled Trips");
+                getSupportActionBar().setTitle("Cancelled Trips");
                 loadCancelledTripData();
             }
+        } else {
+            Toast.makeText(this, "Could not determine trip type.", Toast.LENGTH_SHORT).show();
+            finish();
         }
     }
 
-    // --- Data Loading Methods (Must be correctly defined here) ---
-    private void loadFinishedTripData() {
-        List<FavoritePlace> finishedTrips = new ArrayList<>();
-        // Example Finished Trips (Ensure drawables exist)
-        finishedTrips.add(new FavoritePlace("Swiss Alps Retreat", "Completed", "Aug 2024", R.drawable.moutain));
-        finishedTrips.add(new FavoritePlace("Tokyo City Break", "Completed", "Apr 2024", R.drawable.city));
-        finishedTrips.add(new FavoritePlace("Bali Resort", "Completed", "Feb 2024", R.drawable.sunset));
+    // --- Data Loading Methods (Replace with your actual database calls) ---
 
-        FavoritesAdapter adapter = new FavoritesAdapter(this, finishedTrips);
-        filteredRecyclerView.setAdapter(adapter);
+    private void loadFinishedTripData() {
+        // TODO: Load your actual FINISHED trips from your database here
+        Trip finishedTrip = new Trip();
+        finishedTrip.setTitle("Weekend in the Mountains");
+        finishedTrip.setFromDate("Feb 10, 2025");
+        finishedTrip.setToDate("Feb 12, 2025");
+        finishedTrip.setStatus("COMPLETED");
+        finishedTrip.setImageUrl("https://images.unsplash.com/photo-1551632811-561732d1e306");
+        tripList.add(finishedTrip);
+        adapter.notifyDataSetChanged();
     }
 
     private void loadCancelledTripData() {
-        List<FavoritePlace> cancelledTrips = new ArrayList<>();
-        // Example Cancelled Trips
-        cancelledTrips.add(new FavoritePlace("Grand Canyon Tour", "Cancelled", "May 2025", R.drawable.sunset));
-        cancelledTrips.add(new FavoritePlace("New York Visit", "Cancelled", "Jul 2025", R.drawable.city));
+        // TODO: Load your actual CANCELLED trips from your database here
+        Trip cancelledTrip = new Trip();
+        cancelledTrip.setTitle("New York Conference");
+        cancelledTrip.setFromDate("Aug 05, 2025");
+        cancelledTrip.setToDate("Aug 08, 2025");
+        cancelledTrip.setStatus("CANCELLED");
+        cancelledTrip.setImageUrl("https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9");
+        tripList.add(cancelledTrip);
+        adapter.notifyDataSetChanged();
+    }
 
-        FavoritesAdapter adapter = new FavoritesAdapter(this, cancelledTrips);
-        filteredRecyclerView.setAdapter(adapter);
+    // Handle the back button on the toolbar
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".AboutAppActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_about"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="About the App" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar_about"
+        android:layout_above="@+id/footer_layout"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- App Info Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="24dp"
+                android:paddingBottom="24dp">
+
+                <ImageView
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:src="@drawable/ic_info"
+                    android:background="@drawable/circle_background_teal"
+                    android:padding="20dp"
+                    app:tint="@android:color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Weekend Holiday"
+                    android:textColor="@android:color/black"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="16dp"/>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="v2.3.0 (Admin Build)"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <!-- Description Section -->
+            <TextView
+                style="@style/SectionTitle"
+                android:drawableStart="@drawable/ic_description"
+                android:text="Description" />
+            <TextView
+                style="@style/SectionContent"
+                android:text="A smart admin platform for managing destination data, user trips, feedback, and insights for the Weekend Holiday mobile app." />
+
+            <!-- Developed By Section -->
+            <TextView
+                style="@style/SectionTitle"
+                android:drawableStart="@drawable/ic_developer"
+                android:text="Developed By" />
+            <TextView
+                style="@style/SectionContent"
+                android:text="Suriya S (Admin Team)\nFrontend &amp; Backend by: Dev Team" />
+
+            <!-- Purpose Section -->
+            <TextView
+                style="@style/SectionTitle"
+                android:drawableStart="@drawable/ic_purpose"
+                android:text="Purpose" />
+            <TextView style="@style/BulletPoint" android:text="• Manage places by month and season"/>
+            <TextView style="@style/BulletPoint" android:text="• Control trip approvals and analytics"/>
+            <TextView style="@style/BulletPoint" android:text="• Push travel tips and notifications"/>
+            <TextView style="@style/BulletPoint" android:text="• View user trip statistics and engagement"/>
+
+            <!-- Technologies Used Section -->
+            <TextView
+                style="@style/SectionTitle"
+                android:drawableStart="@drawable/ic_tech"
+                android:text="Technologies Used" />
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="2"
+                android:layout_marginTop="8dp">
+                <TextView style="@style/TechItem" android:text="PHP"/>
+                <TextView style="@style/TechItem" android:text="MySQL"/>
+                <TextView style="@style/TechItem" android:text="HTML5"/>
+                <TextView style="@style/TechItem" android:text="Chart.js"/>
+            </GridLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Footer -->
+    <LinearLayout
+        android:id="@+id/footer_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="All rights reserved © 2025 Weekend Holiday"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Powered by Dev Company"
+            android:textColor="@color/purple_500"/>
+    </LinearLayout>
+
+</RelativeLayout>

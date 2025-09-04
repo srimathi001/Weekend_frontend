@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="2dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_tip_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toStartOf="@id/btn_edit"
+            android:text="Pack light for weekend train travel"
+            android:textColor="@android:color/black"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_delete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_delete"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_alignParentEnd="true"
+            app:tint="@android:color/holo_red_dark" />
+
+        <ImageButton
+            android:id="@+id/btn_edit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_edit1"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_toStartOf="@id/btn_delete"/>
+
+        <TextView
+            android:id="@+id/tv_tip_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_tip_title"
+            android:layout_marginTop="4dp"
+            android:text="July 10, 2025"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tv_tip_category"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_tip_title"
+            android:layout_toEndOf="@id/tv_tip_date"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="8dp"
+            android:text="Travel Essentials"
+            android:textColor="@color/purple_500"
+            android:background="@drawable/rounded_tag_background"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textSize="10sp"/>
+
+        <TextView
+            android:id="@+id/tv_tip_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tv_tip_date"
+            android:layout_marginTop="8dp"
+            android:text="Keep one backpack with essentials, avoid heavy luggage. Perfect for quick weekend getaways."/>
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

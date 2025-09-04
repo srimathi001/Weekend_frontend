@@ -1,6 +1,5 @@
 package com.example.weekend.fragments;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,37 +10,50 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.weekend.R;
-import com.example.weekend.TripActivity;
-import com.example.weekend.TripDetailActivity;
 import com.example.weekend.adapters.TripListAdapter;
 import com.example.weekend.models.Trip;
 import java.util.ArrayList;
 
-// Implement the listener interface
-public class FinishedTripsFragment extends Fragment implements TripListAdapter.OnTripInteractionListener {
+public class FinishedTripsFragment extends Fragment {
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_trip_list, container, false);
-        RecyclerView recyclerView = view.findViewById(R.id.recycler_view_trip_list);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+    private RecyclerView recyclerView;
+    private TripListAdapter adapter;
+    private ArrayList<Trip> finishedTripList;
 
-        ArrayList<Trip> finishedTrips = new ArrayList<>();
-        finishedTrips.add(new Trip("Business Trip to Tokyo", "Jan 15, 2024", R.drawable.tokyo, TripActivity.TYPE_FINISHED));
-        finishedTrips.add(new Trip("Sunset Beach Visit", "Aug 22, 2023", R.drawable.sunset, TripActivity.TYPE_FINISHED));
-
-        // Pass 'this' as the listener
-        TripListAdapter adapter = new TripListAdapter(finishedTrips, this);
-        recyclerView.setAdapter(adapter);
-        return view;
+    public FinishedTripsFragment() {
+        // Required empty public constructor
     }
 
-    // Implement the method to handle clicks
     @Override
-    public void onViewDetailsClicked(Trip trip, int position) {
-        Intent intent = new Intent(getActivity(), TripDetailActivity.class);
-        intent.putExtra("TRIP_DETAILS", trip);
-        startActivity(intent);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_finished_trips, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        recyclerView = view.findViewById(R.id.finished_trips_recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        loadSampleData();
+
+        adapter = new TripListAdapter(getActivity(), finishedTripList);
+        recyclerView.setAdapter(adapter);
+    }
+
+    private void loadSampleData() {
+        finishedTripList = new ArrayList<>();
+        // TODO: Replace with your actual data fetching logic.
+        Trip finishedTrip = new Trip();
+        finishedTrip.setTitle("Weekend in the Mountains");
+        // --- UPDATED: Using the correct date methods ---
+        finishedTrip.setFromDate("Feb 10, 2025");
+        finishedTrip.setToDate("Feb 12, 2025");
+        finishedTrip.setStatus("COMPLETED");
+        finishedTrip.setImageUrl("https://images.unsplash.com/photo-1551632811-561732d1e306");
+
+        finishedTripList.add(finishedTrip);
     }
 }

@@ -1,6 +1,5 @@
 package com.example.weekend.fragments;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,36 +10,50 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.weekend.R;
-import com.example.weekend.TripActivity;
-import com.example.weekend.TripDetailActivity;
 import com.example.weekend.adapters.TripListAdapter;
 import com.example.weekend.models.Trip;
 import java.util.ArrayList;
 
-// Implement the listener interface
-public class CancelledTripsFragment extends Fragment implements TripListAdapter.OnTripInteractionListener {
+public class CancelledTripsFragment extends Fragment {
 
-    @Nullable
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_trip_list, container, false);
-        RecyclerView recyclerView = view.findViewById(R.id.recycler_view_trip_list);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+    private RecyclerView recyclerView;
+    private TripListAdapter adapter;
+    private ArrayList<Trip> cancelledTripList;
 
-        ArrayList<Trip> cancelledTrips = new ArrayList<>();
-        cancelledTrips.add(new Trip("New York Conference", "Cancelled", R.drawable.city, TripActivity.TYPE_CANCELLED));
-
-        // Pass 'this' as the listener
-        TripListAdapter adapter = new TripListAdapter(cancelledTrips, this);
-        recyclerView.setAdapter(adapter);
-        return view;
+    public CancelledTripsFragment() {
+        // Required empty public constructor
     }
 
-    // Implement the method to handle clicks, even if it just opens the details
     @Override
-    public void onViewDetailsClicked(Trip trip, int position) {
-        Intent intent = new Intent(getActivity(), TripDetailActivity.class);
-        intent.putExtra("TRIP_DETAILS", trip);
-        startActivity(intent);
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_cancelled_trips, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        recyclerView = view.findViewById(R.id.cancelled_trips_recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        loadSampleData();
+
+        adapter = new TripListAdapter(getActivity(), cancelledTripList);
+        recyclerView.setAdapter(adapter);
+    }
+
+    private void loadSampleData() {
+        cancelledTripList = new ArrayList<>();
+        // TODO: Replace with your actual data fetching logic.
+        Trip cancelledTrip = new Trip();
+        cancelledTrip.setTitle("New York Conference");
+        // --- UPDATED: Using the correct date methods ---
+        cancelledTrip.setFromDate("Aug 05, 2025");
+        cancelledTrip.setToDate("Aug 08, 2025");
+        cancelledTrip.setStatus("CANCELLED");
+        cancelledTrip.setImageUrl("https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9");
+
+        cancelledTripList.add(cancelledTrip);
     }
 }

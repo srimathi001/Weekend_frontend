@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    tools:context=".TermsPolicyActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar_terms"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="Terms amp;Privacy Policy" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar_terms"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Logo and Main Title -->
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@drawable/weekend_holiday_logo"
+                android:layout_gravity="center_horizontal"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:text="Terms &amp; Privacy Policy"
+                android:textColor="@android:color/black"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="Last updated: January 2024" />
+
+            <!-- Policy Sections -->
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Admin Responsibilities" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="You are responsible for maintaining accurate and lawful content in the system." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Data Confidentiality" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="Admins have access to user trip data, reviews, and statistics. Do not share this data externally." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Content Management" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="You may add, update, or delete destination and travel data based on your access level." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Use of Admin Tools" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="The admin tools should be used only for system management and must not be misused." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Privacy &amp; Data Usage" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="No user personal data is sold or publicly shared. Admin access is logged for security." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Modification of Terms" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="Terms may be updated without notice...." />
+
+            <TextView
+                style="@style/PolicyTitle"
+                android:text="Contact for Legal Questions" />
+            <TextView
+                style="@style/PolicyContent"
+                android:text="legal@weekendholiday.com" />
+
+
+            <!-- Download Link -->
+            <TextView
+                android:id="@+id/download_pdf_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:clickable="true"
+                android:drawableStart="@drawable/ic_document_download"
+                android:drawablePadding="8dp"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:text="Download PDF Version"
+                android:textColor="@color/purple_500" />
+
+            <!-- Footer -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="32dp"
+                android:text="© 2025 Weekend Holiday. All rights reserved." />
+
+        </LinearLayout>
+    </ScrollView>
+
+</RelativeLayout>

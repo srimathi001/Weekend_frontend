@@ -4,13 +4,14 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
+
 import com.example.weekend.fragments.CancelledTripsFragment;
 import com.example.weekend.fragments.FinishedTripsFragment;
 import com.example.weekend.fragments.FutureTripsFragment;
 
-public class TripPagerAdapter extends FragmentStateAdapter {
+public class TripsPagerAdapter extends FragmentStateAdapter {
 
-    public TripPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
+    public TripsPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
         super(fragmentActivity);
     }
 
@@ -18,20 +19,18 @@ public class TripPagerAdapter extends FragmentStateAdapter {
     @Override
     public Fragment createFragment(int position) {
         switch (position) {
-            case 0:
-                return new FutureTripsFragment();
             case 1:
                 return new CancelledTripsFragment();
             case 2:
                 return new FinishedTripsFragment();
+            case 0:
             default:
-                // Fallback to the first fragment, though this should not be reached.
                 return new FutureTripsFragment();
         }
     }
 
     @Override
     public int getItemCount() {
-        return 3; // The total number of tabs/pages
+        return 3; // We have 3 tabs
     }
 }

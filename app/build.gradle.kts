@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -12,15 +14,12 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // --- THIS IS THE SECTION YOU NEED TO ADD ---
     buildFeatures {
         viewBinding = true
     }
-    // -------------------------------------------
 
     buildTypes {
         release {
@@ -31,14 +30,14 @@ android {
             )
         }
     }
+
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
 dependencies {
-
     // Core AndroidX and testing dependencies
     implementation(libs.appcompat)
     implementation(libs.material)
@@ -48,18 +47,29 @@ dependencies {
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
 
-    // CameraX dependencies for photo and video
-    val camerax_version = "1.3.0"
-    implementation("androidx.camera:camera-core:$camerax_version")
-    implementation("androidx.camera:camera-camera2:$camerax_version")
-    implementation("androidx.camera:camera-lifecycle:$camerax_version")
-    implementation("androidx.camera:camera-view:$camerax_version")
-    implementation("androidx.camera:camera-video:$camerax_version")
+    // --- Firebase ---
+    implementation(platform("com.google.firebase:firebase-bom:33.0.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
 
-    // Glide for image and video handling in the gallery
-    implementation("com.github.bumptech.glide:glide:4.12.0")
-    annotationProcessor("com.github.bumptech.glide:compiler:4.12.0")
+    // --- CameraX and required concurrent library ---
+    val cameraxVersion = "1.3.3" // Or the latest stable version
+    implementation("androidx.camera:camera-core:$cameraxVersion")
+    implementation("androidx.camera:camera-camera2:$cameraxVersion")
+    implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
+    implementation("androidx.camera:camera-view:$cameraxVersion")
+    implementation("androidx.camera:camera-video:$cameraxVersion")
+    // --- THIS LINE IS REQUIRED FOR PORTRAIT MODE ---
+    implementation("androidx.camera:camera-extensions:$cameraxVersion")
+    implementation("androidx.concurrent:concurrent-futures:1.1.0")
 
-    // CRITICAL FIX: MPAndroidChart library for the BarChart
+    // --- Glide for image loading ---
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
+    // --- MPAndroidChart for charts ---
     implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+
 }
