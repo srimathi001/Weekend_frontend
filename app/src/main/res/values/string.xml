@@ -2,4 +2,9 @@
 <resources>
     <string name="app_name">weekend</string>
     <string name="based_on_transport_hotel_food_more"><![CDATA[Based on transport, hotel, food & more]]></string>
+
+    <string name="default_web_client_id" translatable="false">991194764836-0pieabsfgie96dku2kuieli1amtco1ti.apps.googleusercontent.com</string>
 </resources>
+
+
+

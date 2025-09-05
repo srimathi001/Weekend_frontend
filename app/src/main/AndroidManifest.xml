@@ -24,6 +24,12 @@
         android:theme="@style/Theme.Weekend"
         tools:targetApi="31">
         <activity
+            android:name=".ResetPassword"
+            android:exported="false" />
+        <activity
+            android:name=".Send_otp"
+            android:exported="false" />
+        <activity
             android:name=".PreviewActivity"
             android:exported="false" />
         <activity
@@ -180,7 +186,7 @@
             android:name=".AdminAnalysisActivity"
             android:exported="false" />
         <activity
-            android:name=".AdminContactSupportActivity"
+            android:name=".AdminContactSupport"
             android:exported="false" />
         <activity
             android:name=".AviewtripsActivity"
@@ -195,7 +201,7 @@
             android:name=".Admin_tipsActivity"
             android:exported="false" />
         <activity
-            android:name=".AnalysisActivity"
+            android:name=".AdminAnalysis"
             android:exported="false" />
         <activity
             android:name=".FolderManager"

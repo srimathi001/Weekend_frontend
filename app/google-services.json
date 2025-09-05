@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "263114945443",
-    "project_id": "my-weekend-app",
-    "storage_bucket": "my-weekend-app.firebasestorage.app"
+    "project_number": "991194764836",
+    "project_id": "weekend-94334",
+    "storage_bucket": "weekend-94334.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:263114945443:android:2cc455d1d5a4c2d8b7e016",
+        "mobilesdk_app_id": "1:991194764836:android:f56054c45bf358dfb06ab1",
         "android_client_info": {
           "package_name": "com.example.weekend"
         }
       },
       "oauth_client": [
         {
-          "client_id": "263114945443-m7p0b2foh1nel7s8ocplh6n2lh0jef2e.apps.googleusercontent.com",
+          "client_id": "991194764836-1tu23103mus9toml3kqt92hk21a1cq7u.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.weekend",
-            "certificate_hash": "6916b60dca1b10bddf9561341db7ec3c5bb1994a"
+            "certificate_hash": "6916b60dca1b10bddf9561341db7ec305bb1994a"
           }
         },
         {
-          "client_id": "263114945443-qjn2bdf9b1cb7orl1oe4a0h13psn73f9.apps.googleusercontent.com",
+          "client_id": "991194764836-6fticqe7mm7v40b9ap6lpe5fjogquk13.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyC7TbKertBAjAmoyJuCO3tZ-LxpyO2jf08"
+          "current_key": "AIzaSyCTmk0WAvo1GocX6vKyAzykhWkYHCIpCJU"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "263114945443-qjn2bdf9b1cb7orl1oe4a0h13psn73f9.apps.googleusercontent.com",
+              "client_id": "991194764836-0pieabsfgie96dku2kuieli1amtco1ti.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

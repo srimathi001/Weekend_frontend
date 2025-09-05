@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
+    android:fillViewport="true"
     android:padding="24dp">
 
     <LinearLayout
@@ -112,6 +113,46 @@
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- Divider -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:text="OR"
+            android:textColor="#888"
+            android:textSize="14sp" />
+
+        <!-- REPLACED: Custom Google Sign-In Button -->
+        <LinearLayout
+            android:id="@+id/googleSignInButton"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/edit_text_background"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/google_logo"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="Google logo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Continue with Google"
+                android:textColor="#333333"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+        <!-- End of Replaced Section -->
+
         <!-- Log In Prompt -->
         <LinearLayout
             android:layout_width="wrap_content"
@@ -140,3 +181,4 @@
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
+
