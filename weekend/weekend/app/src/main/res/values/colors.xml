@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Theme Colors -->
+    <color name="colorPrimary">#FF5722</color>           <!-- Deep Orange -->
+    <color name="colorPrimaryDark">#E64A19</color>       <!-- Darker Orange -->
+    <color name="colorAccent">#FF9800</color>            <!-- Accent Orange -->
+
+    <!-- Standard Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#808080</color>
+    <color name="light_gray">#D3D3D3</color>
+
+    <!-- Theme Blues -->
+    <color name="blue">#2196F3</color>                   <!-- Light Blue -->
+    <color name="dark_blue">#1976D2</color>              <!-- Darker Blue -->
+
+    <!-- App UI Custom Colors -->
+    <color name="background_card">#F9F9F9</color>        <!-- Card Background -->
+    <color name="text_dark">#222222</color>              <!-- Dark Text -->
+    <color name="text_light">#777777</color>             <!-- Light Text -->
+
+    <!-- Additional (Optional) -->
+    <color name="button_teal">#00BCD4</color>            <!-- Used for buttons like "View Details" -->
+    <color name="danger_red">#F44336</color>             <!-- For errors or delete actions -->
+    <color name="success_green">#4CAF50</color>          <!-- For success indicators -->
+</resources>
